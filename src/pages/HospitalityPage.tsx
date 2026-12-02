@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { Bed, Building2, CalendarCheck, CheckCircle2, Droplet, Info, Maximize2, Phone, Shirt, Users, Utensils } from 'lucide-react';
-import { useAccommodation, useCatering, useFacilities, useGallery, useLaundry } from '@/services/content';
+import { Bed, Building2, CalendarCheck, CheckCircle2, Info, Maximize2, Phone, Users, Utensils } from 'lucide-react';
+import { useAccommodation, useCatering, useFacilities, useGallery } from '@/services/content';
 import { Lightbox } from '@/components/common/Lightbox';
 import { useInquiryModal } from '@/context/InquiryModalContext';
 import { PageHero } from '@/components/common/PageHero';
 import { TabNav } from '@/components/common/TabNav';
-import { EmptyState, QueryState } from '@/components/common/States';
+import { QueryState } from '@/components/common/States';
 import { AvailabilityMatrix } from '@/components/availability/AvailabilityMatrix';
 import { HALL_RATES_PHONE, HALL_RATES_PHONE_DISPLAY, telHref } from '@/lib/format';
 import { usePageMeta } from '@/lib/usePageMeta';
@@ -16,8 +16,6 @@ const TABS = [
   { key: 'conference', label: 'Conference Facilities', icon: Building2 },
   { key: 'accommodation', label: 'Accommodation', icon: Bed },
   { key: 'catering', label: 'Catering & Dining', icon: Utensils },
-  { key: 'laundry', label: 'Laundry', icon: Shirt },
-  { key: 'water', label: 'Water Services', icon: Droplet },
 ];
 
 const Intro: React.FC<{ badge: string; badgeTone: string; title: string; children: React.ReactNode }> = ({ badge, badgeTone, title, children }) => (
@@ -269,102 +267,10 @@ function CateringTab() {
   );
 }
 
-function LaundryTab() {
-  const { openInquiry } = useInquiryModal();
-  const services = useLaundry();
-  return (
-    <div className="space-y-8">
-      <Intro badge="Care & comfort" badgeTone="text-sky-800 bg-sky-100" title="Campus Laundry Services">
-        <p>A well-equipped laundry is available to guests staying at the centre. Please ask at the office when you book.</p>
-      </Intro>
-      <QueryState query={services}>
-        {(items) =>
-          items.length === 0 ? (
-            <EmptyState title="Laundry details coming soon" message="Please contact the office for laundry arrangements." />
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {items.map((item) => (
-                <article key={item.id} className="card p-6 sm:p-8 flex flex-col justify-between">
-                  <div className="space-y-3">
-                    <div className="w-10 h-10 rounded-xl bg-sky-100 text-sky-800 flex items-center justify-center">
-                      <Shirt className="w-5 h-5" />
-                    </div>
-                    <h3 className="font-serif text-xl font-semibold text-sky-950">{item.title}</h3>
-                    <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">{item.description}</p>
-                    <div className="p-3 bg-stone-50 rounded-xl border border-stone-200 text-xs text-stone-600 space-y-1">
-                      {item.turnaround_time && (
-                        <div>
-                          <strong>Turnaround:</strong> {item.turnaround_time}
-                        </div>
-                      )}
-                      {item.notes && <div className="text-stone-500 italic">{item.notes}</div>}
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => openInquiry('general', { subject: `Laundry: ${item.title}` })}
-                    className="mt-6 btn btn-outline w-full"
-                  >
-                    Ask about this service
-                  </button>
-                </article>
-              ))}
-            </div>
-          )
-        }
-      </QueryState>
-    </div>
-  );
-}
-
-function WaterTab() {
-  return (
-    <div className="space-y-8">
-      <Intro badge="Hospitality support" badgeTone="text-sky-800 bg-sky-100" title="Clean Water Services">
-        <p>
-          Clean, safe drinking water and dispensers are provided across conference halls, meeting rooms, dining areas and residential lounges.
-        </p>
-      </Intro>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-        {[
-          {
-            icon: Droplet,
-            title: 'Conference hall water dispensers',
-            text: 'Purified water dispensers with cups are placed in St. Bakhita, St. Julian and St. Bernard halls.',
-            note: 'Included with every hall booking',
-            tone: 'text-emerald-700',
-          },
-          {
-            icon: Users,
-            title: 'Retreat & residential provision',
-            text: 'Drinking water points and refreshments at meals for residential retreat participants throughout their stay.',
-            note: 'Managed by the hospitality and kitchen team',
-            tone: 'text-sky-700',
-          },
-        ].map(({ icon: Icon, title, text, note, tone }) => (
-          <article key={title} className="card p-6 sm:p-8 space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-sky-100 text-sky-800 flex items-center justify-center">
-              <Icon className="w-5 h-5" />
-            </div>
-            <h3 className="font-serif text-xl font-semibold text-sky-950">{title}</h3>
-            <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">{text}</p>
-            <div className={`flex items-center gap-2 text-xs font-semibold pt-2 ${tone}`}>
-              <CheckCircle2 className="w-4 h-4" />
-              <span>{note}</span>
-            </div>
-          </article>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 const PANELS: Record<string, React.FC> = {
   conference: ConferenceTab,
   accommodation: AccommodationTab,
   catering: CateringTab,
-  laundry: LaundryTab,
-  water: WaterTab,
 };
 
 export const HospitalityPage: React.FC = () => {
@@ -372,7 +278,7 @@ export const HospitalityPage: React.FC = () => {
   const current = TABS.find((t) => t.key === section);
   usePageMeta({
     title: current ? `${current.label} | Hospitality` : 'Hospitality',
-    description: 'Conference halls, accommodation, catering, laundry and water services at Watakatifu Wote Senta, Ngong.',
+    description: 'Conference halls, accommodation and catering at Watakatifu Wote Senta, Ngong.',
   });
   if (!current) return <NotFoundPage />;
   const Panel = PANELS[section];

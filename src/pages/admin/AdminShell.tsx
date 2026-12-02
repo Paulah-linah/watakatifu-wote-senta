@@ -16,7 +16,6 @@ import {
   LogOut,
   Menu,
   Settings,
-  Shirt,
   ShoppingBag,
   Tags,
   Users,
@@ -53,7 +52,6 @@ const NAV: { heading?: string; items: NavEntry[] }[] = [
       { to: '/admin/calendar', label: 'Hall availability', icon: CalendarRange, area: 'bookings_read' },
       { to: '/admin/content/accommodation', label: 'Accommodation', icon: Bed, area: 'hospitality' },
       { to: '/admin/content/catering', label: 'Catering', icon: Utensils, area: 'hospitality' },
-      { to: '/admin/content/laundry', label: 'Laundry', icon: Shirt, area: 'hospitality' },
     ],
   },
   {

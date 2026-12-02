@@ -22,8 +22,6 @@ const HOSPITALITY: NavItem[] = [
   { to: '/hospitality/conference', label: 'Conference Halls', description: 'Three halls for 8 to 100 people' },
   { to: '/hospitality/accommodation', label: 'Accommodation', description: 'Residential wings & guest apartments' },
   { to: '/hospitality/catering', label: 'Catering', description: 'Tea breaks, buffets & celebrations' },
-  { to: '/hospitality/laundry', label: 'Laundry', description: 'Guest linen & vestments' },
-  { to: '/hospitality/water', label: 'Water Services', description: 'Purified water in every hall' },
 ];
 
 const MINISTRY: NavItem[] = [

@@ -23,7 +23,6 @@ export interface ResourceDef {
     | 'facilities'
     | 'accommodation_options'
     | 'catering_services'
-    | 'laundry_services'
     | 'mass_schedules'
     | 'retreats'
     | 'formation_programs'
@@ -143,30 +142,6 @@ export const RESOURCES: ResourceDef[] = [
       { name: 'description', label: 'Description', type: 'textarea', full: true },
       { name: 'includes', label: 'Includes', type: 'list', hint: 'One per line.', full: true },
       image,
-      sortOrder,
-      published,
-    ],
-  },
-  {
-    key: 'laundry',
-    table: 'laundry_services',
-    title: 'Laundry services',
-    singular: 'laundry service',
-    description: 'Services listed on the laundry page.',
-    area: 'hospitality',
-    orderBy: { column: 'sort_order', ascending: true },
-    titleField: 'title',
-    hasPublished: true,
-    reorderable: true,
-    publicPath: '/hospitality/laundry',
-    subtitle: (r) => String(r.turnaround_time ?? ''),
-    defaults: { is_available: true, is_published: true },
-    fields: [
-      { name: 'title', label: 'Title', type: 'text', required: true, full: true },
-      { name: 'description', label: 'Description', type: 'textarea', full: true },
-      { name: 'turnaround_time', label: 'Turnaround time', type: 'text' },
-      { name: 'notes', label: 'Notes', type: 'text' },
-      { name: 'is_available', label: 'Currently available', type: 'boolean' },
       sortOrder,
       published,
     ],

@@ -10,7 +10,7 @@ import { useStaffDirectory } from './data';
 const ROLES = Object.keys(ROLE_LABELS) as StaffRole[];
 const ROLE_SCOPE: Record<StaffRole, string> = {
   primary_admin: 'Everything, including staff accounts and site settings. Sees all inquiries.',
-  hospitality_editor: 'Halls, bookings calendar, accommodation, catering, laundry, events. Conference, accommodation, catering and general inquiries.',
+  hospitality_editor: 'Halls, bookings calendar, accommodation, catering, events. Conference, accommodation, catering and general inquiries.',
   ministry_editor: 'Mass schedule, retreats, formation, events. Retreat, formation, event and general inquiries.',
   products_editor: 'Products and categories. Product and general inquiries.',
 };

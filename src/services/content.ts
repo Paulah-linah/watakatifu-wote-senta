@@ -6,7 +6,6 @@ export type SiteSettings = Tables<'site_settings'>;
 export type Facility = Tables<'facilities'>;
 export type AccommodationOption = Tables<'accommodation_options'>;
 export type CateringService = Tables<'catering_services'>;
-export type LaundryService = Tables<'laundry_services'>;
 export type MassSchedule = Tables<'mass_schedules'>;
 export type Retreat = Tables<'retreats'>;
 export type FormationProgram = Tables<'formation_programs'>;
@@ -67,7 +66,6 @@ type PublishedTable =
   | 'facilities'
   | 'accommodation_options'
   | 'catering_services'
-  | 'laundry_services'
   | 'mass_schedules'
   | 'retreats'
   | 'formation_programs'
@@ -92,7 +90,6 @@ const published = <T,>(key: string, table: PublishedTable, order = 'sort_order')
 export const useFacilities = () => useQuery(published<Facility>('facilities', 'facilities'));
 export const useAccommodation = () => useQuery(published<AccommodationOption>('accommodation', 'accommodation_options'));
 export const useCatering = () => useQuery(published<CateringService>('catering', 'catering_services'));
-export const useLaundry = () => useQuery(published<LaundryService>('laundry', 'laundry_services'));
 export const useMassSchedules = () => useQuery(published<MassSchedule>('mass', 'mass_schedules'));
 export const useRetreats = () => useQuery(published<Retreat>('retreats', 'retreats'));
 

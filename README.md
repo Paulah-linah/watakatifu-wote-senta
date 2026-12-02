@@ -72,7 +72,7 @@ That administrator then adds everyone else from **Staff portal → Staff account
 | Role | Manages | Sees inquiries of type |
 |---|---|---|
 | Primary Administrator | Everything, including staff accounts and site settings | All |
-| Hospitality Editor | Halls, hall calendar, accommodation, catering, laundry, events, gallery | Conference, accommodation, catering, general |
+| Hospitality Editor | Halls, hall calendar, accommodation, catering, events, gallery | Conference, accommodation, catering, general |
 | Ministry Editor | Mass schedule, retreats, formation, events, gallery (calendar read-only) | Retreat, formation, event, general |
 | Products Editor | Products, categories, gallery | Product, general |
 

@@ -1,6 +1,6 @@
 import React from 'react';
 import { useParams } from 'react-router-dom';
-import { BedDouble, Building, Church, Compass, Heart, History, Home, Landmark, ShieldCheck, Shirt, Theater, Utensils } from 'lucide-react';
+import { BedDouble, Building, Church, Compass, Heart, History, Home, Landmark, ShieldCheck, Theater, Utensils } from 'lucide-react';
 import { PageHero } from '@/components/common/PageHero';
 import { TabNav } from '@/components/common/TabNav';
 import { Logo } from '@/components/common/Logo';
@@ -41,11 +41,6 @@ const FACILITIES_HISTORY = [
     icon: Home,
     title: 'Guest House',
     text: 'Six self-contained apartments for priests and important visitors to the Diocese, especially from abroad.',
-  },
-  {
-    icon: Shirt,
-    title: 'Laundry',
-    text: 'A well-equipped laundry, also available to guests.',
   },
   {
     icon: Theater,

@@ -12,8 +12,6 @@ const COLUMNS = [
       { to: '/hospitality/conference', label: 'Conference halls' },
       { to: '/hospitality/accommodation', label: 'Accommodation' },
       { to: '/hospitality/catering', label: 'Catering' },
-      { to: '/hospitality/laundry', label: 'Laundry' },
-      { to: '/hospitality/water', label: 'Water services' },
     ],
   },
   {
