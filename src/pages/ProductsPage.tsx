@@ -57,7 +57,7 @@ export const ProductsPage: React.FC = () => {
           <div>
             <span className="font-bold text-stone-900 block text-sm">How to buy</span>
             <span>
-              Ask us about an item and we will confirm it is available and the amount due. Payment is arranged on inquiry, and you collect it at our
+              Ask us about an item and we will confirm it is available and the amount due. Payment is upon inquiry, and you collect it at our
               office in Ngong.
             </span>
           </div>
@@ -191,7 +191,7 @@ export const ProductsPage: React.FC = () => {
               className="pt-5 border-t border-sand/70"
               intro={
                 <>
-                  Ask us to confirm the item is available and the amount due. Payment is arranged on inquiry, and you collect it at our office in Ngong. For help, call{' '}
+                  Ask us to confirm the item is available and the amount due. Payment is upon inquiry, and you collect it at our office in Ngong. For help, call{' '}
                   <a href={telHref(settings.phone)} className="font-semibold text-sky-800 hover:underline">
                     {settings.phone_display}
                   </a>{' '}
