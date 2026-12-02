@@ -4,9 +4,10 @@ import { Plus, Trash2 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/context/AuthContext';
 import { coreValuesOf, useSiteSettings, type CoreValue, type SiteSettings } from '@/services/content';
+import { HomeImagesCard } from './HomeImagesCard';
 import { Button, Card, errorMessage, FieldLabel, inputCls, PageHeader, Spinner, useToast } from './ui';
 
-type Editable = Omit<SiteSettings, 'id' | 'updated_at' | 'core_values' | 'social'>;
+type Editable = Omit<SiteSettings, 'id' | 'updated_at' | 'core_values' | 'social' | 'home_images'>;
 
 const SECTIONS: { title: string; fields: { name: keyof Editable; label: string; hint?: string; textarea?: boolean; type?: string }[] }[] = [
   {
@@ -61,7 +62,8 @@ export function SettingsPage() {
 
   const save = useMutation({
     mutationFn: async () => {
-      const { id: _id, updated_at: _u, ...rest } = form!;
+      // home_images is saved by its own card, so this save never touches (or depends on) that column.
+      const { id: _id, updated_at: _u, home_images: _h, ...rest } = form!;
       const { error } = await supabase
         .from('site_settings')
         .update({ ...rest, core_values: values.filter((v) => v.title.trim()) })
@@ -81,6 +83,7 @@ export function SettingsPage() {
   const set = (name: keyof Editable, v: string) => setForm({ ...form, [name]: v === '' && (name === 'founded_on' || name.startsWith('map_')) ? null : v });
 
   return (
+    <div>
     <form
       onSubmit={(e) => {
         e.preventDefault();
@@ -89,7 +92,7 @@ export function SettingsPage() {
     >
       <PageHeader
         title="Site settings"
-        subtitle="Contact details and statements used across the whole website."
+        subtitle="Contact details and statements used across the whole website. Home page photos are at the bottom."
         actions={
           <Button type="submit" loading={save.isPending}>
             Save settings
@@ -147,5 +150,9 @@ export function SettingsPage() {
         </Card>
       </div>
     </form>
+    <div className="mt-6">
+      <HomeImagesCard settings={form} />
+    </div>
+    </div>
   );
 }

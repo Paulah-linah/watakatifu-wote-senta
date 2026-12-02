@@ -39,6 +39,7 @@ export const FALLBACK_SETTINGS: SiteSettings = {
   vision: null,
   philosophy: null,
   core_values: [],
+  home_images: {},
   map_embed_url: null,
   map_link_url: null,
   social: {},

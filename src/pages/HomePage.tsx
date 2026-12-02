@@ -8,61 +8,63 @@ import { SectionHeader } from '@/components/common/SectionHeader';
 import { LoadingGrid, QueryState } from '@/components/common/States';
 import { formatDate, todayISO } from '@/lib/dates';
 import { HALL_RATES_PHONE, HALL_RATES_PHONE_DISPLAY, telHref } from '@/lib/format';
+import { homeImagesOf, type HomeImageKey } from '@/lib/homeImages';
 import { usePageMeta } from '@/lib/usePageMeta';
 
-const img = (id: string, w = 1200) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
-
-// The six services named in the client questionnaire.
-const SERVICES = [
+// The six services named in the client questionnaire. Their photos are managed in Staff portal → Site settings.
+const SERVICES: { to: string; title: string; text: string; imageKey: HomeImageKey }[] = [
   {
     to: '/hospitality/conference',
     title: 'Conference facilities',
     text: 'Three halls for 8 to 100 people, with projector, sound system and Wi-Fi.',
-    image: img('photo-1431540015161-0bf868a2d407', 900),
+    imageKey: 'service_conference',
   },
   {
     to: '/hospitality/accommodation',
     title: 'Accommodation',
     text: '62 beds and a guest house with six self-contained apartments.',
-    image: 'https://lzphdqkpswzhxlwqwxbp.supabase.co/storage/v1/object/public/media/accommodation/bedroom-1.webp',
+    imageKey: 'service_accommodation',
   },
   {
     to: '/ministry/retreats',
     title: 'Retreats',
     text: 'Individual and group retreats, planned around your request.',
-    image: img('photo-1479648230934-2ab6525f4847', 900),
+    imageKey: 'service_retreats',
   },
   {
     to: '/ministry/prayer',
     title: 'Spiritual counselling',
     text: 'Quiet time and spiritual guidance in our chapel.',
-    image: img('photo-1430747562296-5556d17a15a5', 900),
+    imageKey: 'service_counselling',
   },
   {
     to: '/hospitality/catering',
     title: 'Outside catering',
     text: 'Meals for conferences, retreats, events and private functions.',
-    image: img('photo-1555244162-803834f70033', 900),
+    imageKey: 'service_catering',
   },
   {
     to: '/products',
     title: 'Catholic bookshop',
     text: 'Bibles, missals, prayer materials and devotional gifts.',
-    image: img('photo-1544716278-ca5e3f4abd8c', 900),
+    imageKey: 'service_bookshop',
   },
 ];
 
 function Hero() {
   const { settings } = useSiteSettings();
   const { openInquiry } = useInquiryModal();
+  const { hero } = homeImagesOf(settings);
   return (
     <section className="relative isolate overflow-hidden bg-sky-950 text-white">
-      <img
-        src={img('photo-1698822079732-501a7e06860f', 2000)}
-        alt=""
-        className="absolute inset-0 -z-10 w-full h-full object-cover opacity-55 animate-in fade-in zoom-in-105 duration-[1500ms]"
-        fetchPriority="high"
-      />
+      {hero && (
+        <img
+          src={hero}
+          alt=""
+          className="absolute inset-0 -z-10 w-full h-full object-cover opacity-55 animate-in fade-in zoom-in-105 duration-[1500ms]"
+          fetchPriority="high"
+        />
+      )}
       <div className="absolute inset-0 -z-10 bg-linear-to-r from-sky-950 via-sky-950/80 to-sky-950/20" aria-hidden />
       <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-linear-to-t from-sky-950/80 to-transparent" aria-hidden />
 
@@ -116,18 +118,21 @@ function StatsCard() {
 
 function Welcome() {
   const { settings } = useSiteSettings();
+  const { welcome_main: mainPhoto, welcome_side: sidePhoto } = homeImagesOf(settings);
   return (
     <section className="container-page grid lg:grid-cols-2 gap-14 lg:gap-20 items-center">
       <div className="relative order-2 lg:order-1">
         <div className="grid grid-cols-5 gap-4">
-          <img
-            src={img('photo-1720383857984-7e9a9b11eba4', 900)}
-            alt="The chapel at Watakatifu Wote Senta"
-            className="col-span-3 h-80 sm:h-[26rem] w-full object-cover rounded-3xl shadow-lift"
-            loading="lazy"
-          />
-          <div className="col-span-2 flex flex-col gap-4 pt-10">
-            <img src="https://lzphdqkpswzhxlwqwxbp.supabase.co/storage/v1/object/public/media/accommodation/st-desmond-block.webp" alt="The St. Desmond accommodation block" className="h-44 sm:h-52 w-full object-cover rounded-3xl" loading="lazy" />
+          {mainPhoto && (
+            <img
+              src={mainPhoto}
+              alt="The chapel at Watakatifu Wote Senta"
+              className="col-span-3 h-80 sm:h-[26rem] w-full object-cover rounded-3xl shadow-lift"
+              loading="lazy"
+            />
+          )}
+          <div className={`${mainPhoto ? 'col-span-2 pt-10' : 'col-span-5'} flex flex-col gap-4`}>
+            {sidePhoto && <img src={sidePhoto} alt="Watakatifu Wote Senta" className="h-44 sm:h-52 w-full object-cover rounded-3xl" loading="lazy" />}
             <div className="rounded-3xl bg-sky-900 text-white p-5">
               <p className="font-serif text-3xl font-semibold text-gold-300">{new Date().getFullYear() - 1986}</p>
               <p className="text-xs text-sky-100/80 mt-1">years of welcome since All Saints Day 1986</p>
@@ -160,23 +165,28 @@ function Welcome() {
 }
 
 function Services() {
+  const { settings } = useSiteSettings();
+  const photos = homeImagesOf(settings);
   return (
     <section className="container-page">
       <SectionHeader badge="Our services" title="Everything your group needs, in one peaceful place" />
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        {SERVICES.map((s) => (
-          <Link key={s.title} to={s.to} className="group relative isolate h-80 overflow-hidden rounded-3xl shadow-soft">
-            <img src={s.image} alt="" className="absolute inset-0 -z-10 w-full h-full object-cover img-zoom" loading="lazy" />
-            <div className="absolute inset-0 -z-10 bg-linear-to-t from-sky-950/95 via-sky-950/30 to-transparent" aria-hidden />
-            <div className="absolute inset-x-0 bottom-0 p-6 text-white">
-              <h3 className="font-serif text-2xl font-semibold">{s.title}</h3>
-              <p className="mt-1 text-sm text-sky-100/85">{s.text}</p>
-              <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-gold-300">
-                Learn more <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </span>
-            </div>
-          </Link>
-        ))}
+        {SERVICES.map((s) => {
+          const photo = photos[s.imageKey];
+          return (
+            <Link key={s.title} to={s.to} className="group relative isolate h-80 overflow-hidden rounded-3xl bg-sky-900 shadow-soft">
+              {photo && <img src={photo} alt="" className="absolute inset-0 -z-10 w-full h-full object-cover img-zoom" loading="lazy" />}
+              <div className="absolute inset-0 -z-10 bg-linear-to-t from-sky-950/95 via-sky-950/30 to-transparent" aria-hidden />
+              <div className="absolute inset-x-0 bottom-0 p-6 text-white">
+                <h3 className="font-serif text-2xl font-semibold">{s.title}</h3>
+                <p className="mt-1 text-sm text-sky-100/85">{s.text}</p>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-gold-300">
+                  Learn more <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </span>
+              </div>
+            </Link>
+          );
+        })}
       </div>
     </section>
   );

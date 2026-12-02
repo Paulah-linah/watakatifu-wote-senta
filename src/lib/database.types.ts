@@ -831,6 +831,7 @@ export type Database = {
         Row: {
           address: string
           core_values: Json
+          home_images: Json
           daily_mass_time: string
           diocese: string
           email: string
@@ -855,6 +856,7 @@ export type Database = {
         Insert: {
           address: string
           core_values?: Json
+          home_images?: Json
           daily_mass_time?: string
           diocese: string
           email: string
@@ -879,6 +881,7 @@ export type Database = {
         Update: {
           address?: string
           core_values?: Json
+          home_images?: Json
           daily_mass_time?: string
           diocese?: string
           email?: string
