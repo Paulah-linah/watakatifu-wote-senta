@@ -606,45 +606,6 @@ export type Database = {
           },
         ]
       }
-      laundry_services: {
-        Row: {
-          created_at: string
-          description: string
-          id: string
-          is_available: boolean
-          is_published: boolean
-          notes: string
-          sort_order: number
-          title: string
-          turnaround_time: string
-          updated_at: string
-        }
-        Insert: {
-          created_at?: string
-          description?: string
-          id?: string
-          is_available?: boolean
-          is_published?: boolean
-          notes?: string
-          sort_order?: number
-          title: string
-          turnaround_time?: string
-          updated_at?: string
-        }
-        Update: {
-          created_at?: string
-          description?: string
-          id?: string
-          is_available?: boolean
-          is_published?: boolean
-          notes?: string
-          sort_order?: number
-          title?: string
-          turnaround_time?: string
-          updated_at?: string
-        }
-        Relationships: []
-      }
       mass_schedules: {
         Row: {
           celebration_type: string

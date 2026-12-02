@@ -1,3 +1,6 @@
 {
+  "redirects": [
+    { "source": "/hospitality/:section(laundry|water)", "destination": "/hospitality", "permanent": true }
+  ],
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }

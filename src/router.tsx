@@ -1,4 +1,4 @@
-import { createBrowserRouter } from 'react-router-dom';
+import { createBrowserRouter, Navigate } from 'react-router-dom';
 import { RootLayout } from './layouts/RootLayout';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
@@ -21,6 +21,9 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <HomePage /> },
       { path: 'about/:tab?', element: <AboutPage /> },
+      // Retired pages: send old bookmarks and search results to the Hospitality page instead of a dead end.
+      { path: 'hospitality/laundry', element: <Navigate to="/hospitality" replace /> },
+      { path: 'hospitality/water', element: <Navigate to="/hospitality" replace /> },
       { path: 'hospitality/:section?', element: <HospitalityPage /> },
       { path: 'ministry/:section?', element: <CatholicMinistryPage /> },
       { path: 'products', element: <ProductsPage /> },
