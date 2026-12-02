@@ -383,7 +383,7 @@ export const HospitalityPage: React.FC = () => {
         eyebrow="Hospitality & services"
         title="Meet, stay and dine in a place of peace"
         subtitle="Conference halls, quiet accommodation and wholesome catering for parishes, organisations and families in Ngong."
-        image="https://lzphdqkpswzhxlwqwxbp.supabase.co/storage/v1/object/public/media/accommodation/st-desmond-block.webp"
+        imageKey="page_hospitality"
         crumbs={[{ label: 'Hospitality', to: '/hospitality' }, { label: current.label }]}
       />
       <TabNav basePath="/hospitality" items={TABS} active={section} label="Hospitality sections" />

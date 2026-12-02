@@ -295,7 +295,7 @@ export const CatholicMinistryPage: React.FC = () => {
         eyebrow="Catholic ministry"
         title="Pray, reflect and grow in faith"
         subtitle="Daily Mass, guided retreats, formation programmes and quiet grounds, under the pastoral care of the Catholic Diocese of Ngong."
-        image="https://images.unsplash.com/photo-1430747562296-5556d17a15a5?auto=format&fit=crop&w=1800&q=70"
+        imageKey="page_ministry"
         crumbs={[{ label: 'Ministry', to: '/ministry' }, { label: current.label }]}
       />
       <TabNav basePath="/ministry" items={TABS} active={section} label="Ministry sections" />

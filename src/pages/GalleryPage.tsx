@@ -25,7 +25,7 @@ export const GalleryPage: React.FC = () => {
         eyebrow="Gallery"
         title="Our grounds, halls and sacred spaces"
         subtitle="A look around the conference halls, chapel, accommodation and gardens in Ngong."
-        image="https://lzphdqkpswzhxlwqwxbp.supabase.co/storage/v1/object/public/media/grounds/st-desmond-gardens.webp"
+        imageKey="page_gallery"
         crumbs={[{ label: "Gallery" }]}
       />
       <div className="container-page py-12 sm:py-16 space-y-10">

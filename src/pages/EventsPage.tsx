@@ -30,7 +30,7 @@ export const EventsPage: React.FC = () => {
         eyebrow="Calendar"
         title="Events & diocesan gatherings"
         subtitle="Celebrations, youth days, jubilees and pastoral symposiums hosted at Watakatifu Wote Senta."
-        image="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1800&q=70"
+        imageKey="page_events"
         crumbs={[{ label: "Events" }]}
       />
       <div className="container-page py-12 sm:py-16 space-y-10">

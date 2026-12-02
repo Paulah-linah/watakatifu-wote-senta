@@ -3,9 +3,11 @@ import type { SiteSettings } from '@/services/content';
 const unsplash = (id: string, w: number) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
 const media = (path: string) => `https://lzphdqkpswzhxlwqwxbp.supabase.co/storage/v1/object/public/media/${path}`;
 
-export type HomeImageGroup = 'Hero' | 'Welcome section' | 'Our services cards';
+export type HomeImageGroup = 'Hero' | 'Welcome section' | 'Our services cards' | 'Page banners';
 
-/** Every photo on the home page that staff can change. `fallback` is shown until staff upload their own. */
+const BANNER_HINT = 'Wide, landscape photo shown faded behind the page title.';
+
+/** Every website photo that staff can change. `fallback` is shown until staff upload their own. */
 export const HOME_IMAGE_SLOTS = [
   {
     key: 'hero',
@@ -63,6 +65,62 @@ export const HOME_IMAGE_SLOTS = [
     group: 'Our services cards',
     label: 'Catholic bookshop',
     fallback: unsplash('photo-1544716278-ca5e3f4abd8c', 900),
+  },
+  {
+    key: 'page_about',
+    group: 'Page banners',
+    label: 'About',
+    hint: BANNER_HINT,
+    fallback: media('grounds/main-courtyard.webp'),
+  },
+  {
+    key: 'page_hospitality',
+    group: 'Page banners',
+    label: 'Hospitality',
+    hint: BANNER_HINT,
+    fallback: media('accommodation/st-desmond-block.webp'),
+  },
+  {
+    key: 'page_ministry',
+    group: 'Page banners',
+    label: 'Ministry',
+    hint: BANNER_HINT,
+    fallback: unsplash('photo-1430747562296-5556d17a15a5', 1800),
+  },
+  {
+    key: 'page_events',
+    group: 'Page banners',
+    label: 'Events',
+    hint: BANNER_HINT,
+    fallback: unsplash('photo-1529156069898-49953e39b3ac', 1800),
+  },
+  {
+    key: 'page_bookshop',
+    group: 'Page banners',
+    label: 'Bookshop',
+    hint: BANNER_HINT,
+    fallback: unsplash('photo-1544716278-ca5e3f4abd8c', 1800),
+  },
+  {
+    key: 'page_gallery',
+    group: 'Page banners',
+    label: 'Gallery',
+    hint: BANNER_HINT,
+    fallback: media('grounds/st-desmond-gardens.webp'),
+  },
+  {
+    key: 'page_contact',
+    group: 'Page banners',
+    label: 'Contact',
+    hint: BANNER_HINT,
+    fallback: unsplash('photo-1470071459604-3b5ec3a7fe05', 1800),
+  },
+  {
+    key: 'page_inquiry',
+    group: 'Page banners',
+    label: 'Book & Inquire',
+    hint: BANNER_HINT,
+    fallback: unsplash('photo-1462826303086-329426d1aef5', 1800),
   },
 ] as const;
 

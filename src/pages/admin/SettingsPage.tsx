@@ -92,7 +92,7 @@ export function SettingsPage() {
     >
       <PageHeader
         title="Site settings"
-        subtitle="Contact details and statements used across the whole website. Home page photos are at the bottom."
+        subtitle="Contact details and statements used across the whole website. Website photos (home page and page banners) are at the bottom."
         actions={
           <Button type="submit" loading={save.isPending}>
             Save settings

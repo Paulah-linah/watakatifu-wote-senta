@@ -51,7 +51,7 @@ export const ContactPage: React.FC = () => {
         eyebrow="Get in touch"
         title="We would love to hear from you"
         subtitle="Call, WhatsApp, email or send us a message. Our office in Ngong will get back to you."
-        image="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1800&q=70"
+        imageKey="page_contact"
         crumbs={[{ label: "Contact" }]}
       />
       <div className="container-page py-12 sm:py-16 space-y-12">

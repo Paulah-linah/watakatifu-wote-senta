@@ -37,7 +37,7 @@ export const InquiryPage: React.FC = () => {
         eyebrow="Bookings & inquiries"
         title="Plan your visit"
         subtitle="Tell us what you need, your dates and your group size. We will confirm availability and rates."
-        image="https://images.unsplash.com/photo-1462826303086-329426d1aef5?auto=format&fit=crop&w=1800&q=70"
+        imageKey="page_inquiry"
         crumbs={[{ label: "Book & inquire" }]}
       />
       <div className="container-page py-12 sm:py-16 space-y-10">

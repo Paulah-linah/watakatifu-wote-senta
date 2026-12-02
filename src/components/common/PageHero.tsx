@@ -1,18 +1,24 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
+import { homeImagesOf, type HomeImageKey } from '@/lib/homeImages';
+import { useSiteSettings } from '@/services/content';
 
 interface PageHeroProps {
   eyebrow: string;
   title: string;
   subtitle?: string;
-  image?: string;
+  /** Which staff-managed photo to show behind the title (Staff portal → Site settings → Website photos). */
+  imageKey?: HomeImageKey;
   crumbs?: { label: string; to?: string }[];
   children?: React.ReactNode;
 }
 
 /** Banner at the top of every inner page: breadcrumb, eyebrow, title and optional backdrop photo. */
-export const PageHero: React.FC<PageHeroProps> = ({ eyebrow, title, subtitle, image, crumbs = [], children }) => (
+export const PageHero: React.FC<PageHeroProps> = ({ eyebrow, title, subtitle, imageKey, crumbs = [], children }) => {
+  const { settings } = useSiteSettings();
+  const image = imageKey ? homeImagesOf(settings)[imageKey] : '';
+  return (
   <section className="relative overflow-hidden bg-sky-950 text-white">
     {image && (
       <img src={image} alt="" className="absolute inset-0 w-full h-full object-cover opacity-30" loading="eager" />
@@ -50,4 +56,5 @@ export const PageHero: React.FC<PageHeroProps> = ({ eyebrow, title, subtitle, im
       {children && <div className="mt-8">{children}</div>}
     </div>
   </section>
-);
+  );
+};
